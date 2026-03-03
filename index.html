@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Browser</title>
+</head>
+<body>
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const target = params.get('url');
+        if (target) {
+            // 使用 corsproxy.io 隧道，避開 .dev 網域
+            window.location.href = "https://corsproxy.io/?" + encodeURIComponent(target);
+        } else {
+            document.body.innerHTML = "<h3>請使用書籤啟動</h3>";
+        }
+    </script>
+</body>
+</html>
